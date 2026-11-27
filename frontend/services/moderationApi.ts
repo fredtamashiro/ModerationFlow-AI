@@ -95,6 +95,7 @@ export type HumanRiskLevel = "low" | "medium" | "high" | "unknown";
 
 export type HumanDecisionPayload = {
   human_decision: HumanDecision;
+  reviewed_run_id: string | null;
   human_category: string | null;
   human_risk_level: HumanRiskLevel | null;
   moderator_note: string | null;

@@ -3,20 +3,19 @@ from typing import Any, Callable
 
 from langgraph.graph import END, START, StateGraph
 
-from app.moderation.graph.nodes import (
+from app.moderation.graph.critic import confidence_gate, critic_agent
+from app.moderation.graph.decision import decision_builder
+from app.moderation.graph.guard import input_guard
+from app.moderation.graph.paths import (
     ambiguous_deep_review,
-    confidence_gate,
-    critic_agent,
-    decision_builder,
     fallback_human_review,
-    guideline_retriever,
-    input_guard,
-    intent_router,
     low_risk_path,
     spam_fast_path,
     toxic_fast_path,
-    risk_analyzer,
 )
+from app.moderation.graph.retrieval import guideline_retriever
+from app.moderation.graph.risk import risk_analyzer
+from app.moderation.graph.routing import intent_router
 from app.moderation.graph.state import ModerationGraphState, ModerationRoute
 from app.observability.langfuse import finish, observe
 

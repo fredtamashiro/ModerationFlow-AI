@@ -1,6 +1,18 @@
 from fastapi import APIRouter, Depends
 
 from app.api.admin_auth import require_admin_user
+from app.moderation.analysis import analyze_comment
+from app.moderation.queries import (
+    get_comment,
+    get_guideline,
+    get_guideline_by_code,
+    list_comments,
+    list_decisions_for_comment,
+    list_guidelines,
+    list_runs_for_comment,
+    list_steps_for_run,
+)
+from app.moderation.review import create_human_decision
 from app.moderation.schemas import (
     Comment,
     CommentListResponse,
@@ -11,18 +23,6 @@ from app.moderation.schemas import (
     ModerationRun,
     ModerationRunSummary,
     ModerationStep,
-)
-from app.moderation.service import (
-    analyze_comment,
-    create_human_decision,
-    get_comment,
-    get_guideline,
-    get_guideline_by_code,
-    list_comments,
-    list_decisions_for_comment,
-    list_guidelines,
-    list_runs_for_comment,
-    list_steps_for_run,
 )
 
 router = APIRouter(

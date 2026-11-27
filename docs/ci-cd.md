@@ -46,12 +46,36 @@ Commands:
 ```bash
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
-python -m compileall app
+python -m compileall app tests
+python -m unittest discover -s tests -v
 ```
 
-The backend job does not start PostgreSQL, Docker Compose, OpenAI, LangSmith, or external services.
+The backend job runs deterministic graph, service/API, and Langfuse tests without a running PostgreSQL, Docker Compose, OpenAI, LangSmith, or external tracing service. The Langfuse SDK test uses an in-memory exporter.
 
-Safe CI environment values are used only to allow configuration loading. No real API keys are required.
+Safe CI environment values are used only to allow configuration loading. `LANGSMITH_TRACING=false` and `LANGFUSE_TRACING_ENABLED=false` keep external tracing disabled; the tests that exercise SDK behavior inject local test settings. No real API keys are required.
+
+The fast suite skips the PostgreSQL integration module when `TEST_DATABASE_URL` is absent.
+
+### PostgreSQL Integration Job
+
+The separate `backend-integration` job starts `pgvector/pgvector:pg16`, applies the two project SQL migrations, and runs `test_human_review_postgres.py`. It checks the selected run, agreement and override, invalid/foreign/unfinished runs, human-only decisions, repeated decisions, API read routes, analysis success/failure, and rollback of decision or run-step writes. The database is temporary and all comments are synthetic. No OpenAI or tracing credentials are used.
+
+To reproduce locally in PowerShell from the repository root, with Docker available:
+
+```powershell
+docker run --rm -d --name moderation-flow-test -e POSTGRES_PASSWORD=test -e POSTGRES_DB=moderation_flow_test -p 127.0.0.1:55438:5432 pgvector/pgvector:pg16
+$env:DATABASE_URL = 'postgresql://postgres:test@127.0.0.1:55438/moderation_flow_test'
+$env:TEST_DATABASE_URL = $env:DATABASE_URL
+$env:LANGSMITH_TRACING = 'false'
+$env:LANGFUSE_TRACING_ENABLED = 'false'
+Set-Location backend
+..\.venv\Scripts\python.exe -m app.database.run_migrations
+..\.venv\Scripts\python.exe -m unittest discover -s tests -p test_human_review_postgres.py -v
+Set-Location ..
+docker stop moderation-flow-test
+```
+
+Use the Python environment that has `backend/requirements.txt` installed if `.venv` is in another location. The test refuses to run when `TEST_DATABASE_URL` and `DATABASE_URL` differ. The GitHub Actions integration run has not yet been observed; local PostgreSQL tests passed.
 
 ### Frontend Job
 
@@ -195,6 +219,6 @@ No automated rollback is implemented in this stage.
 - GitHub Actions performs CI only; it does not deploy.
 - No Railway CLI or Railway token is used in GitHub Actions.
 - No post-deploy GitHub Actions health check is created because this repository does not contain a stable public deployment URL and the spec forbids inventing one.
-- The CI does not start PostgreSQL or Docker Compose.
+- The fast backend job does not start PostgreSQL; the integration job uses a temporary PostgreSQL service.
 - `/health/database` depends on a configured database and is documented as a manual post-deploy validation.
 - Preview deploys, Terraform, Kubernetes, and release automation are out of scope.

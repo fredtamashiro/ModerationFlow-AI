@@ -34,7 +34,9 @@ docker compose up --build
 
 ## Referencia tecnica
 
-O direcionamento atual do projeto esta documentado em [docs/development-runbook.md](docs/development-runbook.md).
+O estado atual do sistema esta em [docs/architecture.md](docs/architecture.md). O direcionamento de longo prazo esta em [docs/development-runbook.md](docs/development-runbook.md).
+
+O plano de qualidade e evolucao da arquitetura esta em [docs/architecture/refactoring-roadmap.md](docs/architecture/refactoring-roadmap.md). A spec 049 documentou o estado atual e adicionou testes de comportamento; a proxima etapa e a spec 050, sobre integridade da auditoria humana.
 
 ## Moderation strategy
 

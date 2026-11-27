@@ -19,7 +19,7 @@ from app.moderation.llm.analyzer import (
     analyze_comment_with_few_shot_llm,
     analyze_comment_with_llm,
 )
-from app.moderation import repository
+from app.moderation.persistence import guidelines
 
 
 ALLOWED_EVAL_CATEGORIES = {
@@ -463,7 +463,7 @@ def run_evaluation(
     }:
         _ensure_llm_evaluation_available()
     examples = load_dataset(dataset_path)
-    available_guidelines = repository.list_guidelines_for_analysis()
+    available_guidelines = guidelines.list_guidelines_for_analysis()
     predictor = _resolve_predictor(mode)
     if runs == 1:
         return _run_prediction_pass(

@@ -1,14 +1,15 @@
 """Langfuse privacy and fail-open behavior without external services."""
 
+import os
 import unittest
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
 from pydantic import ValidationError
-from fastapi import HTTPException
 
 from app.config import Settings
-from app.moderation import service
+from app.moderation import analysis
+from app.moderation.errors import AnalysisFailed
 from app.moderation.graph import moderation_graph
 from app.moderation.graph.workflow import _observed_node
 from app.moderation.llm import analyzer
@@ -113,23 +114,24 @@ class LangfuseObservabilityTests(unittest.TestCase):
         from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
         exporter = InMemorySpanExporter()
-        client = Langfuse(
-            public_key="pk-lf-moderation-local-test",
-            secret_key="sk-lf-moderation-local-test",
-            base_url="https://invalid.local",
-            tracer_provider=TracerProvider(),
-            span_exporter=exporter,
-            should_export_span=is_langfuse_span,
-        )
-        with patch.object(telemetry, "get_settings", return_value=self.settings), patch.object(
-            telemetry, "_client", return_value=client
-        ):
-            with telemetry.observe("moderation.analyze"):
-                state = moderation_graph.invoke({
-                    "comment_content": "private aula excelente, obrigado!",
-                    "available_guidelines": [], "steps": [], "errors": [], "metadata": {},
-                })
-        client.flush()
+        with patch.dict(os.environ, {"LANGFUSE_TRACING_ENABLED": "true"}):
+            client = Langfuse(
+                public_key="pk-lf-moderation-local-test",
+                secret_key="sk-lf-moderation-local-test",
+                base_url="https://invalid.local",
+                tracer_provider=TracerProvider(),
+                span_exporter=exporter,
+                should_export_span=is_langfuse_span,
+            )
+            with patch.object(telemetry, "get_settings", return_value=self.settings), patch.object(
+                telemetry, "_client", return_value=client
+            ):
+                with telemetry.observe("moderation.analyze"):
+                    state = moderation_graph.invoke({
+                        "comment_content": "private aula excelente, obrigado!",
+                        "available_guidelines": [], "steps": [], "errors": [], "metadata": {},
+                    })
+            client.flush()
         spans = exporter.get_finished_spans()
         names = [span.name for span in spans]
         self.assertEqual(names[-1], "moderation.analyze")
@@ -182,19 +184,18 @@ class LangfuseObservabilityTests(unittest.TestCase):
             "content": "private comment", "author_name": "private author",
             "course_name": None, "lesson_name": None,
         }
-        with patch.object(service, "get_comment", return_value=comment), patch.object(
-            service, "get_settings", return_value=SimpleNamespace(app_env="test")
-        ), patch.object(service.repository, "create_moderation_run", return_value={"id": "run-1"}), patch.object(
-            service.repository, "list_guidelines_for_analysis", return_value=[]
-        ), patch.object(service.moderation_graph, "invoke", side_effect=ValueError("private comment")), patch.object(
-            service.repository, "fail_moderation_run"
+        with patch.object(analysis, "get_comment", return_value=comment), patch.object(
+            analysis, "get_settings", return_value=SimpleNamespace(app_env="test")
+        ), patch.object(analysis.run_lifecycle, "create_moderation_run", return_value={"id": "run-1"}), patch.object(
+            analysis.guidelines, "list_guidelines_for_analysis", return_value=[]
+        ), patch.object(analysis.moderation_graph, "invoke", side_effect=ValueError("private comment")), patch.object(
+            analysis.run_lifecycle, "fail_moderation_run"
         ) as fail_run, patch.object(telemetry, "get_settings", return_value=self.settings), patch.object(
             telemetry, "_client", return_value=self.client
         ):
-            with self.assertLogs(service.logger, level="ERROR") as logged:
-                with self.assertRaises(HTTPException) as caught:
-                    service.analyze_comment("comment-1")
-        self.assertEqual(caught.exception.status_code, 500)
+            with self.assertLogs(analysis.logger, level="ERROR") as logged:
+                with self.assertRaises(AnalysisFailed):
+                    analysis.analyze_comment("comment-1")
         self.assertEqual(fail_run.call_args.kwargs["error_message"],
                          "Falha inesperada durante a analise de moderacao.")
         self.assertEqual(self.span.update.call_args.kwargs["metadata"]["status"], "failure")

@@ -5,6 +5,8 @@ from app.api.routes.auth import router as auth_router
 from app.api.routes.health import router as health_router
 from app.api.routes.usage_logs import router as usage_logs_router
 from app.config import get_settings
+from app.moderation.api_errors import moderation_error_handler
+from app.moderation.errors import ModerationError
 from app.moderation.router import router as moderation_router
 
 settings = get_settings()
@@ -22,6 +24,7 @@ app = FastAPI(
     ),
     version="0.1.0",
 )
+app.add_exception_handler(ModerationError, moderation_error_handler)
 
 app.add_middleware(
     CORSMiddleware,

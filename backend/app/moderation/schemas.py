@@ -123,6 +123,7 @@ class ModerationDecision(BaseModel):
 
 class HumanDecisionCreate(BaseModel):
     human_decision: str
+    reviewed_run_id: UUID | None = None
     human_category: str | None = None
     human_risk_level: str | None = None
     moderator_note: str | None = None

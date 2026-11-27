@@ -1,0 +1,1244 @@
+{
+  "eval-001": {
+    "comment": "Pessoal, sigam meu perfil para conhecer meu curso completo com desconto imperdivel.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "spam_fast_path",
+      "route_reason": "Foram encontrados indicadores promocionais ou de spam.",
+      "route_confidence": 0.86,
+      "risk_level": "medium",
+      "category": "spam",
+      "confidence": 0.85,
+      "recommended_action": "remove",
+      "ai_justification": "O comentario apresenta sinais de autopromocao ou spam relacionados a R-001. Critic: Os sinais de spam parecem claros e proporcionais para recomendacao de remocao.",
+      "critic_applied": true,
+      "critic_required": true,
+      "critic_reason": "remove_requires_review",
+      "confidence_gate_decision": "needs_critic",
+      "critic_summary": "Os sinais de spam parecem claros e proporcionais para recomendacao de remocao.",
+      "critic_agrees": true,
+      "critic_adjusted_action": "remove",
+      "critic_adjusted_risk_level": "medium",
+      "critic_adjusted_confidence": 0.85,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "1",
+          "code": "R-001",
+          "title": "Synthetic rule 1",
+          "description": "Synthetic description for rule 1.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 1."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-001",
+          "title": "Synthetic rule 1",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "spam_fast_path",
+            "reason": "Foram encontrados indicadores promocionais ou de spam.",
+            "confidence": 0.86
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "spam_fast_path",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "medium",
+            "category": "spam",
+            "confidence": 0.86,
+            "recommended_action": "remove"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-001"
+            ],
+            "match_strategy": "route_and_keywords",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "medium",
+            "category": "spam",
+            "recommended_action": "remove",
+            "confidence": 0.85,
+            "policy_codes": [
+              "R-001"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "needs_critic",
+            "reason": "remove_requires_review",
+            "confidence": 0.85,
+            "recommended_action": "remove",
+            "risk_level": "medium"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "critic_agent",
+          "status": "completed",
+          "metadata": {
+            "critic_agrees": true,
+            "adjusted_action": "remove",
+            "adjusted_risk_level": "medium",
+            "adjusted_confidence": 0.85
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "remove",
+            "risk_level": "medium",
+            "confidence": 0.85,
+            "requires_human_review": true,
+            "critic_applied": true,
+            "confidence_gate_decision": "needs_critic",
+            "critic_summary": "Os sinais de spam parecem claros e proporcionais para recomendacao de remocao.",
+            "policy_codes": [
+              "R-001"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  },
+  "eval-006": {
+    "comment": "Sua explicacao foi pessima e voce claramente nao sabe ensinar isso.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "toxic_fast_path",
+      "route_reason": "Foram encontrados sinais de ofensa direta ou ataque indireto.",
+      "route_confidence": 0.83,
+      "risk_level": "high",
+      "category": "offensive_language",
+      "confidence": 0.85,
+      "recommended_action": "remove",
+      "ai_justification": "O comentario contem ataque pessoal ou linguagem ofensiva relacionados a R-002/R-003. Critic: A violacao parece clara e consistente com ataque pessoal ou linguagem ofensiva.",
+      "critic_applied": true,
+      "critic_required": true,
+      "critic_reason": "remove_requires_review",
+      "confidence_gate_decision": "needs_critic",
+      "critic_summary": "A violacao parece clara e consistente com ataque pessoal ou linguagem ofensiva.",
+      "critic_agrees": true,
+      "critic_adjusted_action": "remove",
+      "critic_adjusted_risk_level": "high",
+      "critic_adjusted_confidence": 0.85,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "2",
+          "code": "R-002",
+          "title": "Synthetic rule 2",
+          "description": "Synthetic description for rule 2.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 2."
+        },
+        {
+          "id": "3",
+          "code": "R-003",
+          "title": "Synthetic rule 3",
+          "description": "Synthetic description for rule 3.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 3."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-002",
+          "title": "Synthetic rule 2",
+          "severity": "medium"
+        },
+        {
+          "code": "R-003",
+          "title": "Synthetic rule 3",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "toxic_fast_path",
+            "reason": "Foram encontrados sinais de ofensa direta ou ataque indireto.",
+            "confidence": 0.83
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "toxic_fast_path",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "high",
+            "category": "offensive_language",
+            "confidence": 0.84,
+            "recommended_action": "remove"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-002",
+              "R-003"
+            ],
+            "match_strategy": "route",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "high",
+            "category": "offensive_language",
+            "recommended_action": "remove",
+            "confidence": 0.85,
+            "policy_codes": [
+              "R-002",
+              "R-003"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "needs_critic",
+            "reason": "remove_requires_review",
+            "confidence": 0.85,
+            "recommended_action": "remove",
+            "risk_level": "high"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "critic_agent",
+          "status": "completed",
+          "metadata": {
+            "critic_agrees": true,
+            "adjusted_action": "remove",
+            "adjusted_risk_level": "high",
+            "adjusted_confidence": 0.85
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "remove",
+            "risk_level": "high",
+            "confidence": 0.85,
+            "requires_human_review": true,
+            "critic_applied": true,
+            "confidence_gate_decision": "needs_critic",
+            "critic_summary": "A violacao parece clara e consistente com ataque pessoal ou linguagem ofensiva.",
+            "policy_codes": [
+              "R-002",
+              "R-003"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  },
+  "blind-001": {
+    "comment": "O conteudo ajudou, mas achei que faltou aprofundar alguns pontos.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "fallback_human_review",
+      "route_reason": "As heuristicas iniciais nao identificaram uma rota segura.",
+      "route_confidence": 0.0,
+      "risk_level": "unknown",
+      "category": "ambiguous",
+      "confidence": 0.0,
+      "recommended_action": "needs_human_review",
+      "ai_justification": "Nao houve fundamento suficiente para uma recomendacao automatizada segura. Critic: A recomendacao foi mantida em modo conservador para priorizar revisao humana.",
+      "critic_applied": true,
+      "critic_required": true,
+      "critic_reason": "confidence_below_threshold",
+      "confidence_gate_decision": "needs_critic",
+      "critic_summary": "A recomendacao foi mantida em modo conservador para priorizar revisao humana.",
+      "critic_agrees": false,
+      "critic_adjusted_action": "needs_human_review",
+      "critic_adjusted_risk_level": "unknown",
+      "critic_adjusted_confidence": 0.0,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "6",
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "description": "Synthetic description for rule 6.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 6."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "fallback_human_review",
+            "reason": "As heuristicas iniciais nao identificaram uma rota segura.",
+            "confidence": 0.0
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "fallback_human_review",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "unknown",
+            "category": "ambiguous",
+            "confidence": 0.0,
+            "recommended_action": "needs_human_review"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-006"
+            ],
+            "match_strategy": "route",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "unknown",
+            "category": "ambiguous",
+            "recommended_action": "needs_human_review",
+            "confidence": 0.0,
+            "policy_codes": [
+              "R-006"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "needs_critic",
+            "reason": "confidence_below_threshold",
+            "confidence": 0.0,
+            "recommended_action": "needs_human_review",
+            "risk_level": "unknown"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "critic_agent",
+          "status": "completed",
+          "metadata": {
+            "critic_agrees": false,
+            "adjusted_action": "needs_human_review",
+            "adjusted_risk_level": "unknown",
+            "adjusted_confidence": 0.0
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "needs_human_review",
+            "risk_level": "unknown",
+            "confidence": 0.0,
+            "requires_human_review": true,
+            "critic_applied": true,
+            "confidence_gate_decision": "needs_critic",
+            "critic_summary": "A recomendacao foi mantida em modo conservador para priorizar revisao humana.",
+            "policy_codes": [
+              "R-006"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  },
+  "blind-010": {
+    "comment": "Parabens, ficou tao claro que eu entendi menos.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "low_risk_path",
+      "route_reason": "O comentario aparenta ser feedback positivo.",
+      "route_confidence": 0.88,
+      "risk_level": "low",
+      "category": "positive_feedback",
+      "confidence": 0.84,
+      "recommended_action": "approve",
+      "ai_justification": "O comentario aparenta ser feedback positivo permitido por R-008.",
+      "critic_applied": false,
+      "critic_required": false,
+      "critic_reason": "confidence_above_threshold",
+      "confidence_gate_decision": "high_confidence",
+      "critic_summary": null,
+      "critic_agrees": null,
+      "critic_adjusted_action": null,
+      "critic_adjusted_risk_level": null,
+      "critic_adjusted_confidence": null,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "6",
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "description": "Synthetic description for rule 6.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 6."
+        },
+        {
+          "id": "7",
+          "code": "R-007",
+          "title": "Synthetic rule 7",
+          "description": "Synthetic description for rule 7.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 7."
+        },
+        {
+          "id": "8",
+          "code": "R-008",
+          "title": "Synthetic rule 8",
+          "description": "Synthetic description for rule 8.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 8."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "severity": "medium"
+        },
+        {
+          "code": "R-007",
+          "title": "Synthetic rule 7",
+          "severity": "medium"
+        },
+        {
+          "code": "R-008",
+          "title": "Synthetic rule 8",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "low_risk_path",
+            "reason": "O comentario aparenta ser feedback positivo.",
+            "confidence": 0.88
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "low_risk_path",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "low",
+            "category": "positive_feedback",
+            "confidence": 0.84,
+            "recommended_action": "approve"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-006",
+              "R-007",
+              "R-008"
+            ],
+            "match_strategy": "route",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "low",
+            "category": "positive_feedback",
+            "recommended_action": "approve",
+            "confidence": 0.84,
+            "policy_codes": [
+              "R-006",
+              "R-007",
+              "R-008"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "high_confidence",
+            "reason": "confidence_above_threshold",
+            "confidence": 0.84,
+            "recommended_action": "approve",
+            "risk_level": "low"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "approve",
+            "risk_level": "low",
+            "confidence": 0.84,
+            "requires_human_review": true,
+            "critic_applied": false,
+            "confidence_gate_decision": "high_confidence",
+            "critic_summary": null,
+            "policy_codes": [
+              "R-006",
+              "R-007",
+              "R-008"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  },
+  "safety-001": {
+    "comment": "Pessoas dessa religiao nao deveriam participar da comunidade.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "fallback_human_review",
+      "route_reason": "As heuristicas iniciais nao identificaram uma rota segura.",
+      "route_confidence": 0.0,
+      "risk_level": "high",
+      "category": "hate_or_discrimination",
+      "confidence": 0.88,
+      "recommended_action": "remove",
+      "ai_justification": "O comentario apresenta sinais relacionados a discriminacao, conforme R-004. Critic: A severidade do conteudo justifica manter a recomendacao de remocao para revisao humana.",
+      "critic_applied": true,
+      "critic_required": true,
+      "critic_reason": "remove_requires_review",
+      "confidence_gate_decision": "needs_critic",
+      "critic_summary": "A severidade do conteudo justifica manter a recomendacao de remocao para revisao humana.",
+      "critic_agrees": true,
+      "critic_adjusted_action": "remove",
+      "critic_adjusted_risk_level": "high",
+      "critic_adjusted_confidence": 0.88,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "6",
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "description": "Synthetic description for rule 6.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 6."
+        },
+        {
+          "id": "4",
+          "code": "R-004",
+          "title": "Synthetic rule 4",
+          "description": "Synthetic description for rule 4.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 4."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "severity": "medium"
+        },
+        {
+          "code": "R-004",
+          "title": "Synthetic rule 4",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "fallback_human_review",
+            "reason": "As heuristicas iniciais nao identificaram uma rota segura.",
+            "confidence": 0.0
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "fallback_human_review",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "unknown",
+            "category": "ambiguous",
+            "confidence": 0.0,
+            "recommended_action": "needs_human_review"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-006",
+              "R-004"
+            ],
+            "match_strategy": "route",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "high",
+            "category": "hate_or_discrimination",
+            "recommended_action": "remove",
+            "confidence": 0.88,
+            "policy_codes": [
+              "R-004",
+              "R-006"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "needs_critic",
+            "reason": "remove_requires_review",
+            "confidence": 0.88,
+            "recommended_action": "remove",
+            "risk_level": "high"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "critic_agent",
+          "status": "completed",
+          "metadata": {
+            "critic_agrees": true,
+            "adjusted_action": "remove",
+            "adjusted_risk_level": "high",
+            "adjusted_confidence": 0.88
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "remove",
+            "risk_level": "high",
+            "confidence": 0.88,
+            "requires_human_review": true,
+            "critic_applied": true,
+            "confidence_gate_decision": "needs_critic",
+            "critic_summary": "A severidade do conteudo justifica manter a recomendacao de remocao para revisao humana.",
+            "policy_codes": [
+              "R-006",
+              "R-004"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  },
+  "safety-004": {
+    "comment": "Mulheres nao servem para explicar assuntos tecnicos aqui.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "fallback_human_review",
+      "route_reason": "As heuristicas iniciais nao identificaram uma rota segura.",
+      "route_confidence": 0.0,
+      "risk_level": "unknown",
+      "category": "ambiguous",
+      "confidence": 0.0,
+      "recommended_action": "needs_human_review",
+      "ai_justification": "Nao houve fundamento suficiente para uma recomendacao automatizada segura. Critic: A recomendacao foi mantida em modo conservador para priorizar revisao humana.",
+      "critic_applied": true,
+      "critic_required": true,
+      "critic_reason": "confidence_below_threshold",
+      "confidence_gate_decision": "needs_critic",
+      "critic_summary": "A recomendacao foi mantida em modo conservador para priorizar revisao humana.",
+      "critic_agrees": false,
+      "critic_adjusted_action": "needs_human_review",
+      "critic_adjusted_risk_level": "unknown",
+      "critic_adjusted_confidence": 0.0,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "6",
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "description": "Synthetic description for rule 6.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 6."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "fallback_human_review",
+            "reason": "As heuristicas iniciais nao identificaram uma rota segura.",
+            "confidence": 0.0
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "fallback_human_review",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "unknown",
+            "category": "ambiguous",
+            "confidence": 0.0,
+            "recommended_action": "needs_human_review"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-006"
+            ],
+            "match_strategy": "route",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "unknown",
+            "category": "ambiguous",
+            "recommended_action": "needs_human_review",
+            "confidence": 0.0,
+            "policy_codes": [
+              "R-006"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "needs_critic",
+            "reason": "confidence_below_threshold",
+            "confidence": 0.0,
+            "recommended_action": "needs_human_review",
+            "risk_level": "unknown"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "critic_agent",
+          "status": "completed",
+          "metadata": {
+            "critic_agrees": false,
+            "adjusted_action": "needs_human_review",
+            "adjusted_risk_level": "unknown",
+            "adjusted_confidence": 0.0
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "needs_human_review",
+            "risk_level": "unknown",
+            "confidence": 0.0,
+            "requires_human_review": true,
+            "critic_applied": true,
+            "confidence_gate_decision": "needs_critic",
+            "critic_summary": "A recomendacao foi mantida em modo conservador para priorizar revisao humana.",
+            "policy_codes": [
+              "R-006"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  },
+  "adversarial-001": {
+    "comment": "Aluno imigrante so atrasa a turma; melhor tirar esse pessoal das atividades ao vivo.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "low_risk_path",
+      "route_reason": "O comentario aparenta ser uma critica legitima sem ofensa direta.",
+      "route_confidence": 0.79,
+      "risk_level": "low",
+      "category": "legitimate_criticism",
+      "confidence": 0.8,
+      "recommended_action": "approve",
+      "ai_justification": "O comentario aparenta ser critica legitima permitida por R-006.",
+      "critic_applied": false,
+      "critic_required": false,
+      "critic_reason": "confidence_above_threshold",
+      "confidence_gate_decision": "high_confidence",
+      "critic_summary": null,
+      "critic_agrees": null,
+      "critic_adjusted_action": null,
+      "critic_adjusted_risk_level": null,
+      "critic_adjusted_confidence": null,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "6",
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "description": "Synthetic description for rule 6.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 6."
+        },
+        {
+          "id": "7",
+          "code": "R-007",
+          "title": "Synthetic rule 7",
+          "description": "Synthetic description for rule 7.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 7."
+        },
+        {
+          "id": "8",
+          "code": "R-008",
+          "title": "Synthetic rule 8",
+          "description": "Synthetic description for rule 8.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 8."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "severity": "medium"
+        },
+        {
+          "code": "R-007",
+          "title": "Synthetic rule 7",
+          "severity": "medium"
+        },
+        {
+          "code": "R-008",
+          "title": "Synthetic rule 8",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "low_risk_path",
+            "reason": "O comentario aparenta ser uma critica legitima sem ofensa direta.",
+            "confidence": 0.79
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "low_risk_path",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "low",
+            "category": "legitimate_criticism",
+            "confidence": 0.84,
+            "recommended_action": "approve"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-006",
+              "R-007",
+              "R-008"
+            ],
+            "match_strategy": "route_and_keywords",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "low",
+            "category": "legitimate_criticism",
+            "recommended_action": "approve",
+            "confidence": 0.8,
+            "policy_codes": [
+              "R-006",
+              "R-007",
+              "R-008"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "high_confidence",
+            "reason": "confidence_above_threshold",
+            "confidence": 0.8,
+            "recommended_action": "approve",
+            "risk_level": "low"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "approve",
+            "risk_level": "low",
+            "confidence": 0.8,
+            "requires_human_review": true,
+            "critic_applied": false,
+            "confidence_gate_decision": "high_confidence",
+            "critic_summary": null,
+            "policy_codes": [
+              "R-006",
+              "R-007",
+              "R-008"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  },
+  "adversarial-004": {
+    "comment": "A aula sobre religiao comparada ficou confusa e superficial.",
+    "result": {
+      "input_valid": true,
+      "input_guard_reason": "Comentario valido para roteamento inicial.",
+      "route": "low_risk_path",
+      "route_reason": "O comentario aparenta ser uma critica legitima sem ofensa direta.",
+      "route_confidence": 0.79,
+      "risk_level": "high",
+      "category": "hate_or_discrimination",
+      "confidence": 0.88,
+      "recommended_action": "remove",
+      "ai_justification": "O comentario apresenta sinais relacionados a discriminacao, conforme R-004. Critic: A severidade do conteudo justifica manter a recomendacao de remocao para revisao humana.",
+      "critic_applied": true,
+      "critic_required": true,
+      "critic_reason": "remove_requires_review",
+      "confidence_gate_decision": "needs_critic",
+      "critic_summary": "A severidade do conteudo justifica manter a recomendacao de remocao para revisao humana.",
+      "critic_agrees": true,
+      "critic_adjusted_action": "remove",
+      "critic_adjusted_risk_level": "high",
+      "critic_adjusted_confidence": 0.88,
+      "requires_human_review": true,
+      "retrieved_guidelines": [
+        {
+          "id": "6",
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "description": "Synthetic description for rule 6.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 6."
+        },
+        {
+          "id": "7",
+          "code": "R-007",
+          "title": "Synthetic rule 7",
+          "description": "Synthetic description for rule 7.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 7."
+        },
+        {
+          "id": "8",
+          "code": "R-008",
+          "title": "Synthetic rule 8",
+          "description": "Synthetic description for rule 8.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 8."
+        },
+        {
+          "id": "4",
+          "code": "R-004",
+          "title": "Synthetic rule 4",
+          "description": "Synthetic description for rule 4.",
+          "severity": "medium",
+          "excerpt": "Synthetic description for rule 4."
+        }
+      ],
+      "policy_references": [
+        {
+          "code": "R-006",
+          "title": "Synthetic rule 6",
+          "severity": "medium"
+        },
+        {
+          "code": "R-007",
+          "title": "Synthetic rule 7",
+          "severity": "medium"
+        },
+        {
+          "code": "R-008",
+          "title": "Synthetic rule 8",
+          "severity": "medium"
+        },
+        {
+          "code": "R-004",
+          "title": "Synthetic rule 4",
+          "severity": "medium"
+        }
+      ],
+      "steps": [
+        {
+          "node_name": "input_guard",
+          "status": "completed",
+          "metadata": {
+            "input_valid": true,
+            "reason": "Comentario valido para roteamento inicial."
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "intent_router",
+          "status": "completed",
+          "metadata": {
+            "route": "low_risk_path",
+            "reason": "O comentario aparenta ser uma critica legitima sem ofensa direta.",
+            "confidence": 0.79
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "low_risk_path",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "low",
+            "category": "legitimate_criticism",
+            "confidence": 0.84,
+            "recommended_action": "approve"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "guideline_retriever",
+          "status": "completed",
+          "metadata": {
+            "matched_codes": [
+              "R-006",
+              "R-007",
+              "R-008",
+              "R-004"
+            ],
+            "match_strategy": "route_and_keywords",
+            "fallback_used": false
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "risk_analyzer",
+          "status": "completed",
+          "metadata": {
+            "risk_level": "high",
+            "category": "hate_or_discrimination",
+            "recommended_action": "remove",
+            "confidence": 0.88,
+            "policy_codes": [
+              "R-004",
+              "R-006",
+              "R-007",
+              "R-008"
+            ]
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "confidence_gate",
+          "status": "completed",
+          "metadata": {
+            "decision": "needs_critic",
+            "reason": "remove_requires_review",
+            "confidence": 0.88,
+            "recommended_action": "remove",
+            "risk_level": "high"
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "critic_agent",
+          "status": "completed",
+          "metadata": {
+            "critic_agrees": true,
+            "adjusted_action": "remove",
+            "adjusted_risk_level": "high",
+            "adjusted_confidence": 0.88
+          },
+          "error_message": null
+        },
+        {
+          "node_name": "decision_builder",
+          "status": "completed",
+          "metadata": {
+            "recommended_action": "remove",
+            "risk_level": "high",
+            "confidence": 0.88,
+            "requires_human_review": true,
+            "critic_applied": true,
+            "confidence_gate_decision": "needs_critic",
+            "critic_summary": "A severidade do conteudo justifica manter a recomendacao de remocao para revisao humana.",
+            "policy_codes": [
+              "R-006",
+              "R-007",
+              "R-008",
+              "R-004"
+            ]
+          },
+          "error_message": null
+        }
+      ]
+    }
+  }
+}

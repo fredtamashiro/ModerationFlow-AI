@@ -42,10 +42,11 @@ const riskOptions = [
 
 type HumanReviewFormProps = {
   commentId: string;
+  reviewedRunId: string | null;
   onSaved: () => Promise<void>;
 };
 
-export function HumanReviewForm({ commentId, onSaved }: HumanReviewFormProps) {
+export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanReviewFormProps) {
   const [humanDecision, setHumanDecision] = useState<HumanDecision | "">("");
   const [humanCategory, setHumanCategory] = useState("");
   const [humanRiskLevel, setHumanRiskLevel] = useState<HumanRiskLevel | "">("");
@@ -65,6 +66,7 @@ export function HumanReviewForm({ commentId, onSaved }: HumanReviewFormProps) {
 
     const payload: HumanDecisionPayload = {
       human_decision: humanDecision,
+      reviewed_run_id: reviewedRunId,
       human_category: humanCategory || null,
       human_risk_level: humanRiskLevel || null,
       moderator_note: moderatorNote.trim() || null,

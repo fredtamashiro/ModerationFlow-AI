@@ -107,7 +107,7 @@ function CommentDetailContent() {
   );
   const latestDecision = sortedDecisions[0] ?? null;
   const comparison = getRecommendationComparison(
-    latestRun?.recommended_action ?? null,
+    latestDecision?.ai_recommendation ?? null,
     latestDecision?.human_decision ?? null,
   );
 
@@ -479,9 +479,9 @@ function HumanDecisionCard({
 
         <div className="grid gap-4 lg:grid-cols-3">
           <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-4">
-            <p className="text-sm font-medium text-[var(--muted-foreground)]">Recomendação da IA</p>
+            <p className="text-sm font-medium text-[var(--muted-foreground)]">Recomendação na última decisão</p>
             <p className="mt-2 text-sm">
-              {latestRun?.recommended_action ? formatLabel(latestRun.recommended_action) : "Sem análise"}
+              {latestDecision?.ai_recommendation ? formatLabel(latestDecision.ai_recommendation) : "Sem análise vinculada"}
             </p>
           </div>
           <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-soft)] p-4">
@@ -507,7 +507,7 @@ function HumanDecisionCard({
             <p className="mt-1">
               IA recomendou:{" "}
               <span className="font-semibold">
-                {latestRun?.recommended_action ? formatLabel(latestRun.recommended_action) : "-"}
+                {latestDecision?.ai_recommendation ? formatLabel(latestDecision.ai_recommendation) : "-"}
               </span>
               . Moderador decidiu:{" "}
               <span className="font-semibold">
@@ -549,7 +549,15 @@ function HumanDecisionCard({
           />
         )}
 
-        <HumanReviewForm commentId={commentId} onSaved={onSaved} />
+        <HumanReviewForm
+          commentId={commentId}
+          reviewedRunId={
+            latestRun?.status === "waiting_human_review" || latestRun?.status === "completed"
+              ? latestRun.id
+              : null
+          }
+          onSaved={onSaved}
+        />
       </CardContent>
     </Card>
   );
@@ -683,7 +691,7 @@ function AuditCard({
                       value={decision.ai_recommendation ? formatLabel(decision.ai_recommendation) : "-"}
                     />
                     <Fact
-                      label="IA correta"
+                      label="Ação coincidiu"
                       value={
                         decision.was_ai_correct === null
                           ? "Não aplicável"
@@ -797,11 +805,19 @@ function getRecommendationComparison(
   recommendedAction: string | null,
   humanDecision: string | null,
 ): RecommendationComparison {
-  if (!recommendedAction || !humanDecision) {
+  if (!humanDecision) {
     return {
       key: "pending",
       label: "Pendente",
-      description: "Ainda falta análise, decisão humana ou ambos.",
+      description: "Ainda falta a decisão humana.",
+    };
+  }
+
+  if (!recommendedAction) {
+    return {
+      key: "not_applicable",
+      label: "Não aplicável",
+      description: "A decisão humana não foi vinculada a uma análise concluída.",
     };
   }
 
