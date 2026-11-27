@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings
 
 
@@ -17,6 +17,11 @@ class Settings(BaseSettings):
     app_api_key: str | None = None
     openai_chat_model: str = "gpt-5-mini"
     openai_chat_temperature: float = 1
+    langfuse_tracing_enabled: bool = False
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_base_url: str = "https://cloud.langfuse.com"
+    langfuse_sample_rate: float = Field(default=1.0, ge=0.0, le=1.0)
     langsmith_tracing: bool = False
     langsmith_api_key: str | None = None
     langsmith_project: str = "moderation-flow-ai-dev"

@@ -1,5 +1,28 @@
 # Observability - ModerationFlow AI
 
+## Langfuse (API de moderacao e avaliacao LLM)
+
+O Langfuse e opcional. O endpoint `POST /moderation/comments/{id}/analyze` cria a observacao raiz `moderation.analyze` e spans filhos somente para os nos que o LangGraph executa. Isso permite visualizar o caminho real, a duracao, a rota, o uso do critico e o encaminhamento obrigatorio para revisao humana. Os registros `moderation_runs` e `moderation_steps` no PostgreSQL continuam sendo a auditoria persistente da aplicacao; os traces nao substituem essa auditoria.
+
+Os modos de avaliacao com LLM registram uma generation `moderation.llm.risk_analyzer`, com estrategia, versao local do prompt, validade do schema, modelo e contagem de tokens quando informada pelo provedor. A instrumentacao manual usa o SDK Python 5.2.0 e exporta somente os spans Langfuse criados explicitamente. O projeto conserva o experimento LangSmith descrito abaixo, que tem configuracao e politica de dados independentes.
+
+Configuracao em `backend/.env` ou no ambiente do deploy:
+
+```text
+LANGFUSE_TRACING_ENABLED=false
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_BASE_URL=https://cloud.langfuse.com
+LANGFUSE_SAMPLE_RATE=1.0
+OTEL_SERVICE_NAME=moderation-flow-backend
+```
+
+Para ativar, preencha as duas chaves, defina `LANGFUSE_TRACING_ENABLED=true`, ajuste a URL para a regiao do seu projeto e reinicie o backend. `LANGFUSE_SAMPLE_RATE` aceita valores entre 0 e 1. No Docker, reconstrua a imagem do backend depois de alterar `requirements.txt`. A exportacao e assincrona; um trace pode demorar alguns segundos para aparecer. Nao e necessario subir um servidor Langfuse no Compose.
+
+Os spans enviam apenas metadados operacionais: comprimento do comentario, status, duracao, rota, risco, categoria, acao recomendada, contagem de diretrizes, uso do critico e tokens do provedor. Nao enviam texto de comentario, nome do autor, IDs de comentario/run, diretrizes, prompt, resposta, justificativa ou mensagem de excecao. Uma falha de tracing registra apenas o tipo do erro e nao altera a decisao de moderacao nem o resultado da avaliacao. A recomendacao da IA ainda exige decisao humana.
+
+O Langfuse nao recebe texto suficiente para diagnosticar a semantica de um caso individual; use os registros protegidos da aplicacao conforme a politica de acesso. Custos nao sao calculados pelo backend e dependem do preco cadastrado para o modelo no Langfuse. A contagem de tokens fica ausente quando o provedor nao a retorna.
+
 ## LangSmith experiment
 
 ### Objetivo

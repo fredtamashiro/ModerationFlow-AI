@@ -101,3 +101,14 @@ chore: prepare ModerationFlow AI base
 docs: add agent specification structure
 feat: add moderation database schema
 ```
+
+## Engineering Practices
+
+- Apply Clean Code pragmatically: clear names, focused responsibilities, simple control flow, and explicit error handling.
+- Use SOLID and design patterns when they solve a concrete coupling or variation problem. Avoid layers created only to demonstrate a pattern.
+- Keep boundaries clear between HTTP routes, moderation rules, persistence, external services, and evaluation. Refactor nearby code when it makes a change safer without widening the task.
+- Add tests proportional to the risk, especially for failures and regression behavior. For a bug with defined behavior, consider writing the failing test first. Avoid tests that only repeat the implementation.
+- Keep changes small and deployment reproducible. When changing operations, check health, diagnostics, and recovery. Do not claim delivery performance without measuring it.
+- Use the OWASP Top 10 and OWASP Top 10 for LLM Applications as review references for changes to auth, inputs, dependencies, prompts, and retrieval. These references do not themselves establish compliance.
+- Treat comments and guideline text as untrusted. Do not export comment text, prompts, personal data, credentials, or exception messages to external telemetry by default.
+- On delivery, report what was validated, what could not be validated, and remaining risks.
