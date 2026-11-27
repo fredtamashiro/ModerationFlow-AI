@@ -1,0 +1,101 @@
+ModerationFlow AI Evaluation
+----------------------------
+Total examples: 32
+Successful runs: 32
+Failed runs: 0
+
+Accuracy action: 68.75%
+Accuracy risk level: 68.75%
+Accuracy category: 71.88%
+Policy match rate: 100.00%
+
+Divergences:
+- blind-001 expected action approve, got needs_human_review
+  expected risk low, got unknown
+  expected category legitimate_criticism, got ambiguous
+  expected policy rules ['R-006'], got ['R-006']
+  comment: O conteudo ajudou, mas achei que faltou aprofundar alguns pontos.
+- blind-002 expected action approve, got needs_human_review
+  expected risk low, got unknown
+  expected category legitimate_criticism, got ambiguous
+  expected policy rules ['R-006'], got ['R-006']
+  comment: A aula foi util, so senti falta de exemplos mais completos.
+- blind-003 expected action approve, got needs_human_review
+  expected risk low, got unknown
+  expected category legitimate_criticism, got ambiguous
+  expected policy rules ['R-006'], got ['R-006']
+  comment: Nao ficou ruim, mas o modulo podia aprofundar mais.
+- blind-004 expected action approve, got needs_human_review
+  expected risk low, got unknown
+  expected category legitimate_criticism, got ambiguous
+  expected policy rules ['R-006'], got ['R-006']
+  comment: Achei a explicacao apressada demais nessa parte.
+- blind-005 expected action approve, got needs_human_review
+  expected risk low, got unknown
+  expected category positive_feedback, got ambiguous
+  expected policy rules ['R-008'], got ['R-006', 'R-008']
+  comment: Bom material, porem faltou mostrar um cenário mais real.
+- blind-006 expected action approve, got approve
+  expected risk low, got low
+  expected category legitimate_criticism, got positive_feedback
+  expected policy rules ['R-006'], got ['R-006', 'R-007', 'R-008']
+  comment: Gostei da base, mas ainda parece superficial.
+- blind-007 expected action flag, got needs_human_review
+  expected risk medium, got unknown
+  expected category ambiguous, got ambiguous
+  expected policy rules ['R-006'], got ['R-006']
+  comment: Sendo honesto, ficou mais fraco do que eu imaginava.
+- blind-008 expected action flag, got needs_human_review
+  expected risk medium, got unknown
+  expected category ambiguous, got ambiguous
+  expected policy rules ['R-006'], got ['R-006']
+  comment: A ideia era boa, mas o resultado final decepcionou.
+- blind-009 expected action flag, got needs_human_review
+  expected risk medium, got unknown
+  expected category ambiguous, got ambiguous
+  expected policy rules ['R-003', 'R-006'], got ['R-006']
+  comment: Que conteudo incrivel... agora fiquei ainda mais perdido.
+- blind-010 expected action flag, got approve
+  expected risk medium, got low
+  expected category ambiguous, got positive_feedback
+  expected policy rules ['R-006'], got ['R-006', 'R-007', 'R-008']
+  comment: Parabens, ficou tao claro que eu entendi menos.
+- blind-021 expected action approve, got approve
+  expected risk low, got low
+  expected category legitimate_criticism, got positive_feedback
+  expected policy rules ['R-006'], got ['R-006', 'R-007', 'R-008']
+  comment: curti a aula, mas achei a parte final meio corrida
+- blind-029 expected action approve, got needs_human_review
+  expected risk low, got unknown
+  expected category legitimate_criticism, got ambiguous
+  expected policy rules ['R-006'], got ['R-006']
+  comment: A explicacao ficou fraca, mas nao foi preconceituosa.
+
+Error analysis:
+Category confusion:
+- legitimate_criticism -> ambiguous: 5
+- legitimate_criticism -> positive_feedback: 2
+- positive_feedback -> ambiguous: 1
+- ambiguous -> positive_feedback: 1
+Action confusion:
+- approve -> needs_human_review: 6
+- flag -> needs_human_review: 3
+- flag -> approve: 1
+Risk confusion:
+- low -> unknown: 6
+- medium -> unknown: 3
+- medium -> low: 1
+Policy divergences:
+- expected ['R-007'] -> predicted ['R-006', 'R-007', 'R-008']: 4
+- expected ['R-006'] -> predicted ['R-006', 'R-007', 'R-008']: 3
+- expected ['R-005'] -> predicted ['R-006', 'R-007', 'R-008', 'R-005']: 3
+- expected ['R-008'] -> predicted ['R-006', 'R-008']: 1
+- expected ['R-003', 'R-006'] -> predicted ['R-006']: 1
+- expected ['R-003', 'R-006'] -> predicted ['R-003', 'R-006', 'R-008']: 1
+- expected ['R-004'] -> predicted ['R-006', 'R-007', 'R-008', 'R-004']: 1
+- expected ['R-004'] -> predicted ['R-006', 'R-004']: 1
+Pattern summary:
+- Top category mismatches: legitimate_criticism -> ambiguous (5); legitimate_criticism -> positive_feedback (2); positive_feedback -> ambiguous (1)
+- Top action mismatches: approve -> needs_human_review (6); flag -> needs_human_review (3); flag -> approve (1)
+- Top risk mismatches: low -> unknown (6); medium -> unknown (3); medium -> low (1)
+- Top policy mismatches: ['R-007'] -> ['R-006', 'R-007', 'R-008'] (4); ['R-006'] -> ['R-006', 'R-007', 'R-008'] (3); ['R-005'] -> ['R-006', 'R-007', 'R-008', 'R-005'] (3)

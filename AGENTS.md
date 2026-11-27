@@ -75,13 +75,7 @@ Before implementing any task, agents should read:
 
 ## Current Active Spec
 
-The next implementation spec is:
-
-```text
-.agents/specs/053-llm-experiment-module-boundaries.md
-```
-
-Specs 001-052 record completed or earlier project stages. Follow the refactoring sequence in `docs/architecture/refactoring-roadmap.md`; implement one spec at a time.
+No implementation spec is active. Specs 001-056 record completed or earlier project stages. Define the next scope in `.agents/specs/` before starting another implementation phase. Follow the refactoring sequence in `docs/architecture/refactoring-roadmap.md`; implement one spec at a time.
 
 ## Validation Expectations
 

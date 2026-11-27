@@ -5,6 +5,9 @@ import json
 from app.evaluation.feedback_examples import FeedbackExample
 
 
+PROMPT_VERSION = "risk_analyzer.v1"
+
+
 SYSTEM_PROMPT = """
 You are an auxiliary moderation risk analyzer for online course comments.
 

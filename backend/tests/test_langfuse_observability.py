@@ -13,6 +13,7 @@ from app.moderation.errors import AnalysisFailed
 from app.moderation.graph import moderation_graph
 from app.moderation.graph.workflow import _observed_node
 from app.moderation.llm import analyzer
+from app.moderation.llm import provider
 from app.moderation.llm.schemas import LLMRiskAnalyzerResponse
 from app.observability import langfuse as telemetry
 
@@ -162,10 +163,10 @@ class LangfuseObservabilityTests(unittest.TestCase):
         llm.with_structured_output.return_value.invoke.return_value = {
             "raw": raw, "parsed": parsed, "parsing_error": None,
         }
-        with patch.object(analyzer, "get_settings", return_value=llm_settings), patch.object(
-            analyzer, "ChatOpenAI", return_value=llm
-        ), patch.object(analyzer, "start_langsmith_run"), patch.object(
-            analyzer, "finalize_langsmith_run"
+        with patch.object(provider, "get_settings", return_value=llm_settings), patch.object(
+            provider, "ChatOpenAI", return_value=llm
+        ), patch.object(provider, "start_langsmith_run"), patch.object(
+            provider, "finalize_langsmith_run"
         ), patch.object(telemetry, "get_settings", return_value=self.settings), patch.object(
             telemetry, "_client", return_value=self.client
         ):

@@ -9,17 +9,19 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
-from app.evaluation.runner import (
+from app.evaluation.comparison import (
+    run_compare_ablation_evaluation,
+    run_compare_all_evaluation,
+    run_compare_evaluation,
+    run_compare_few_shot_evaluation,
+)
+from app.evaluation.execution import run_evaluation
+from app.evaluation.reporting import (
     format_compare_ablation_report,
     format_compare_all_report,
     format_compare_report,
     format_compare_few_shot_report,
     format_report,
-    run_compare_ablation_evaluation,
-    run_compare_all_evaluation,
-    run_compare_evaluation,
-    run_compare_few_shot_evaluation,
-    run_evaluation,
 )
 
 

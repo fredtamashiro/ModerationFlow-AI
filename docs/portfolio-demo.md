@@ -13,6 +13,7 @@ It explains:
 - how demo scenarios should be shown;
 - how offline evaluation supports strategy decisions;
 - where to access the public read-only demo.
+- how engineering choices and verification can be inspected in the public repository.
 
 ## Main Route
 
@@ -48,6 +49,7 @@ These routes are public and read-only. Administrative moderation remains availab
    - summarized audit history.
 8. Open `/demo/evaluations`.
 9. Explain that strategies are measured offline and are not promoted automatically.
+10. Return to `/#engineering` to connect the graph, CI, human review, observability, and evaluation to public evidence. The CI card is marked `Em evolução`: read the linked workflow and its runs rather than implying a passing build.
 
 ## Three To Five Minute Script
 
@@ -73,7 +75,7 @@ Move to evaluations. Explain that the project compares heuristic, baseline LLM, 
 
 Minute 5:
 
-Close with the ADR decision: current main flow is heuristic + Human-in-the-Loop, baseline LLM is the primary research strategy, and guardrailed dynamic few-shot remains an experiment with safety gains and trade-offs.
+Close with `/#engineering`. Open the graph or ADR link to show the current heuristic path and separate LLM research. Point to the decision service for the API-based human review and to the observability document for the difference between optional traces and PostgreSQL audit. Explain that the CI card is `Em evolução`; inspect the workflow and recent runs before claiming a green build. The public `main` branch may lag local refactoring until changes are published.
 
 ## Technical Points For Interviews
 
@@ -84,6 +86,7 @@ Close with the ADR decision: current main flow is heuristic + Human-in-the-Loop,
 - Public demo routes are read-only and do not expose admin write actions.
 - The ADR documents why a single strong metric is not enough to promote a strategy.
 - The adversarial validation set is treated as an audit set, not immediate tuning input.
+- The public engineering section links to evidence on `main`; update its claims and links when publishing later refactors.
 
 ## Known Limitations
 

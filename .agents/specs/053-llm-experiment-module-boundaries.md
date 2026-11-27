@@ -67,3 +67,10 @@ With migrated PostgreSQL available, run `python scripts/evaluate_moderation.py -
 ## Dependency
 
 Start after 049. Prefer completing 051-052 first so the production boundary stays stable during this extraction.
+
+## Implementation record (2026-11-27)
+
+- `analyzer.py` retains the six evaluation entry points and strategy preparation. Dynamic guidance, provider I/O and telemetry, normalization, and calibration now live in focused modules. `PROMPT_VERSION` records the unchanged `risk_analyzer.v1` identifier.
+- The pre-extraction fixture covers 6 strategies x 3 synthetic comments. Post-extraction normalized results, selection metadata, generation metadata, token usage, and prompt hashes match in all 18 cases; no behavior difference was observed.
+- Mocked tests cover valid output, invalid schema, provider failure, missing credentials, usage, and Langfuse/LangSmith failures. The LangSmith client-construction failure is now fail-open; tracing error messages remain out of Langfuse.
+- Local validation: `compileall` and the frontend production build passed. All 39 backend tests then present passed with migrated isolated PostgreSQL; after adding a LangSmith client-failure test, the 40-test local suite passed (9 PostgreSQL tests skipped without the database). Heuristic blind evaluation completed 32/32 examples with no execution failures. No live LLM call or CI result is claimed.

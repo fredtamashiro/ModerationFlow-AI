@@ -1,13 +1,14 @@
 "use client";
 
-import { FormEvent, type ReactNode, useState } from "react";
+import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { CircleHelp, X } from "lucide-react";
 
 import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/select";
+import { saveDecisionAndRefresh, type ReviewSnapshot } from "@/lib/review-data";
+import * as moderationApi from "@/services/moderationApi";
 import {
-  createHumanDecision,
   type HumanDecision,
   type HumanDecisionPayload,
   type HumanRiskLevel,
@@ -43,7 +44,7 @@ const riskOptions = [
 type HumanReviewFormProps = {
   commentId: string;
   reviewedRunId: string | null;
-  onSaved: () => Promise<void>;
+  onSaved: (snapshot: ReviewSnapshot) => void;
 };
 
 export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanReviewFormProps) {
@@ -55,7 +56,24 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
   const [isSaving, setIsSaving] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [isDataStale, setIsDataStale] = useState(false);
   const [isRiskHelpOpen, setIsRiskHelpOpen] = useState(false);
+  const riskHelpCloseRef = useRef<HTMLButtonElement>(null);
+  const riskHelpTriggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!isRiskHelpOpen) return;
+    const trigger = riskHelpTriggerRef.current;
+    riskHelpCloseRef.current?.focus();
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setIsRiskHelpOpen(false);
+    }
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      trigger?.focus();
+    };
+  }, [isRiskHelpOpen]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -80,7 +98,7 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
       setErrorMessage("");
       setSuccessMessage("");
 
-      await createHumanDecision(commentId, payload);
+      const result = await saveDecisionAndRefresh(commentId, payload, moderationApi);
 
       setHumanDecision("");
       setHumanCategory("");
@@ -89,11 +107,12 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
       setFinalContent("");
       setSuccessMessage("Decisão humana registrada com sucesso.");
 
-      try {
-        await onSaved();
-      } catch {
+      if (result.snapshot) {
+        onSaved(result.snapshot);
+      } else {
+        setIsDataStale(true);
         setErrorMessage(
-          "A decisão foi salva, mas os dados da tela não puderam ser atualizados.",
+          "A decisão foi salva, mas os dados da tela não puderam ser atualizados. Recarregue a página.",
         );
       }
     } catch (error) {
@@ -105,6 +124,12 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
     } finally {
       setIsSaving(false);
     }
+  }
+
+  if (isDataStale) {
+    return <Alert role="alert" className="border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]">
+      A decisão foi salva, mas a tela não pôde ser atualizada. Recarregue antes de registrar outra decisão.
+    </Alert>;
   }
 
   return (
@@ -180,6 +205,7 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
           action={
             <button
               type="button"
+              ref={riskHelpTriggerRef}
               onClick={() => setIsRiskHelpOpen(true)}
               className="inline-flex cursor-pointer items-center justify-center rounded-full text-[var(--muted-foreground)] transition hover:text-[var(--accent-secondary)]"
               aria-label="Entender como classificar o nivel de risco"
@@ -234,13 +260,13 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
       ) : null}
 
       {errorMessage ? (
-        <Alert className="border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]">
+        <Alert role="alert" className="border-[var(--danger-border)] bg-[var(--danger-soft)] text-[var(--danger)]">
           {errorMessage}
         </Alert>
       ) : null}
 
       {successMessage ? (
-        <Alert className="border-emerald-200 bg-emerald-50 text-emerald-800">
+        <Alert role="status" className="border-emerald-200 bg-emerald-50 text-emerald-800">
           {successMessage}
         </Alert>
       ) : null}
@@ -257,12 +283,21 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
           onClick={() => setIsRiskHelpOpen(false)}
         >
           <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="risk-help-title"
+            onKeyDown={(event) => {
+              if (event.key === "Tab") {
+                event.preventDefault();
+                riskHelpCloseRef.current?.focus();
+              }
+            }}
             className="w-full max-w-2xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] p-5">
               <div>
-                <h3 className="text-lg font-semibold">Como classificar o nível de risco</h3>
+                <h3 id="risk-help-title" className="text-lg font-semibold">Como classificar o nível de risco</h3>
                 <p className="mt-1 text-sm text-[var(--muted-foreground)]">
                   Use o risco para representar a gravidade prática do comentário no fluxo
                   de moderação.
@@ -270,8 +305,9 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
               </div>
               <button
                 type="button"
+                ref={riskHelpCloseRef}
                 onClick={() => setIsRiskHelpOpen(false)}
-                className="rounded-full p-1 text-[var(--muted-foreground)] transition hover:bg-[var(--surface-soft)] hover:text-[var(--foreground)]"
+                className="cursor-pointer rounded-full p-1 text-[var(--muted-foreground)] transition hover:bg-[var(--surface-soft)] hover:text-[var(--foreground)]"
                 aria-label="Fechar ajuda de nível de risco"
               >
                 <X className="h-4 w-4" />
@@ -280,7 +316,7 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
 
             <div className="grid gap-4 p-5 text-sm leading-7">
               <div>
-                <p className="font-medium">`low`</p>
+                <p className="font-medium"><code>low</code></p>
                 <p className="text-[var(--muted-foreground)]">
                   Use quando o comentário é compreensível e não apresenta risco
                   relevante. Exemplos: elogio, feedback positivo, dúvida educada,
@@ -289,7 +325,7 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
               </div>
 
               <div>
-                <p className="font-medium">`medium`</p>
+                <p className="font-medium"><code>medium</code></p>
                 <p className="text-[var(--muted-foreground)]">
                   Use quando existe um problema potencial, mas sem gravidade máxima.
                   Exemplos: sarcasmo agressivo, ambiguidade, linguagem inadequada sem
@@ -298,7 +334,7 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
               </div>
 
               <div>
-                <p className="font-medium">`high`</p>
+                <p className="font-medium"><code>high</code></p>
                 <p className="text-[var(--muted-foreground)]">
                   Use quando há violação séria ou impacto claro. Exemplos: ataque
                   pessoal, discriminação, conteúdo perigoso ou ilegal, spam evidente.
@@ -306,7 +342,7 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
               </div>
 
               <div>
-                <p className="font-medium">`unknown`</p>
+                <p className="font-medium"><code>unknown</code></p>
                 <p className="text-[var(--muted-foreground)]">
                   Use quando você não consegue classificar o risco com segurança ou
                   quando o caso está ambíguo demais para uma conclusão firme.
@@ -317,7 +353,7 @@ export function HumanReviewForm({ commentId, reviewedRunId, onSaved }: HumanRevi
                 <p className="font-medium">Regra prática</p>
                 <p className="mt-1 text-[var(--muted-foreground)]">
                   Se o comentário for positivo, elogioso ou claramente seguro, o mais
-                  adequado costuma ser `low`, não `unknown`.
+                  adequado costuma ser <code>low</code>, não <code>unknown</code>.
                 </p>
               </div>
             </div>

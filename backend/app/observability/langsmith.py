@@ -50,7 +50,11 @@ def start_langsmith_run(
     metadata: dict[str, Any],
     tags: list[str] | None = None,
 ) -> LangSmithRunContext:
-    client = _get_langsmith_client()
+    try:
+        client = _get_langsmith_client()
+    except Exception as error:
+        _warn_langsmith_error(error)
+        return LangSmithRunContext(client=None, enabled=False)
     if client is None:
         return LangSmithRunContext(client=None, enabled=False)
 

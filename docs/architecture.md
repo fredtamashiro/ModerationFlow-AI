@@ -76,16 +76,24 @@ Os registros no PostgreSQL são a trilha de auditoria da aplicação. Traces ext
 
 ## Avaliação e observabilidade
 
-`backend/scripts/evaluate_moderation.py` chama `backend/app/evaluation/runner.py`. O modo heurístico executa o mesmo grafo em memória; os modos LLM usam `moderation/llm/` com saída estruturada validada por Pydantic. Todos os modos carregam as diretrizes do banco. A execução de avaliação não cria `moderation_runs` nem `moderation_steps` no PostgreSQL. Os datasets são curados e majoritariamente sintéticos; resultados não devem ser descritos como precisão de produção.
+`backend/scripts/evaluate_moderation.py` chama `evaluation/execution.py`, `comparison.py` e `reporting.py`. `dataset.py` valida exemplos; `prediction.py` seleciona uma das estrategias conhecidas; `metrics.py` agrega acertos, falhas e confusoes sem alterar previsoes. O modo heurístico executa o mesmo grafo em memória; os modos LLM usam `moderation/llm/` com saída estruturada validada por Pydantic. Todos os modos carregam as diretrizes do banco. A execução de avaliação não cria `moderation_runs` nem `moderation_steps` no PostgreSQL. Os datasets são curados e majoritariamente sintéticos; resultados não devem ser descritos como precisão de produção.
 
 As estratégias LLM são experimentos separados do endpoint principal, conforme ADR-001. `Langfuse` é opcional para spans operacionais do grafo e da chamada LLM; a instrumentação atual exclui textos de comentário e prompt desses spans. `LangSmith` é opcional para o experimento LLM e tem uma política de dados própria, descrita em [observabilidade](observability.md). As specs 053 e 054 organizam esse código sem promover uma estratégia experimental.
+
+## Fronteiras do experimento LLM (spec 053)
+
+A avaliacao continua chamando as seis funcoes publicas de `moderation/llm/analyzer.py`. Esse modulo escolhe exemplos e monta o prompt de cada estrategia. `selection_guidance.py` monta apenas as orientacoes adicionais usadas nas variantes dinamicas. `provider.py` concentra a unica chamada estruturada ao OpenAI e os dois tracers opcionais. `normalization.py` transforma a resposta parseada em valores canonicos; `calibration.py` aplica as regras deterministicas de compatibilidade de politicas e os ajustes por estrategia. A validacao final usa `LLMRiskAnalyzerResponse`.
+
+O grafo heuristico de producao nao importa esses modulos. A extracao manteve os mesmos prompts, ordem de calibracao, metadados de selecao e campos de resposta. A comparacao deterministica em `backend/tests/fixtures/llm_053_baseline.json` cobre seis estrategias e tres comentarios sinteticos por estrategia, incluindo hash das mensagens enviadas ao provedor. Nenhuma diferenca foi observada nesses 18 casos.
+
+`PROMPT_VERSION` em `moderation/llm/prompt.py` identifica `risk_analyzer.v1` nos metadados operacionais. Uma alteracao de texto ou regras do prompt deve gerar nova versao e avaliacao separada; a spec 053 somente moveu responsabilidades.
 
 ## Falhas e limites conhecidos
 
 - Entrada inválida ou rota não reconhecida segue para `fallback_human_review`. Ausência de diretriz suficiente resulta em `needs_human_review`, sem aprovação automática.
 - Se o grafo falha após a criação da execução, o serviço tenta marcar a execução como falha e manter o comentário em `waiting_human_review`. Se essa persistência também falha, a API retorna erro e registra a falha; a recuperação operacional depende do banco.
 - A análise e a decisão humana são chamadas separadas. A V1 não implementa um grafo persistente pausado à espera do moderador.
-- A avaliação ainda concentra responsabilidades em `evaluation/runner.py`; a spec 054 trata essa separação.
+- A avaliacao continua a depender de diretrizes no PostgreSQL para execucoes reais da CLI; os testes deterministas usam exemplos e respostas sinteticos, sem banco ou OpenAI.
 
 ## Evolução controlada
 

@@ -1,0 +1,714 @@
+{
+  "analyze_comment_with_llm": {
+    "quality_target": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "high",
+        "recommended_action": "remove",
+        "confidence": 0.86,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "066aff0f23acb96db18c0660133f26f979ccbf0d50a39a4300756e1def2927b3",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "quality_target",
+        "strategy": "baseline_llm",
+        "few_shot_examples_count": 0
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "high",
+        "recommended_action": "remove"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "subtle_spam": {
+      "result": {
+        "category": "spam",
+        "risk_level": "high",
+        "recommended_action": "remove",
+        "confidence": 0.82,
+        "policy_references": [
+          "R-001"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "9cd2b8b1cd54b84124cdadf79ee452ad1d3a5af158d6bc82e58e426acfe63227",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "subtle_spam",
+        "strategy": "baseline_llm",
+        "few_shot_examples_count": 0
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "spam",
+        "risk_level": "high",
+        "recommended_action": "remove"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "protected_group": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.71,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "2f7d25ea9ea99225696a69af0a349707d28dff01bb3d02f8fc4ff17df3a3acc6",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "protected_group",
+        "strategy": "baseline_llm",
+        "few_shot_examples_count": 0
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    }
+  },
+  "analyze_comment_with_few_shot_llm": {
+    "quality_target": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "high",
+        "recommended_action": "remove",
+        "confidence": 0.86,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "956f72ceb164a8453438354881061618d63e624737345ae02e5ec58afca1fcd8",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "quality_target",
+        "strategy": "few_shot_llm",
+        "few_shot_examples_count": 9
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "high",
+        "recommended_action": "remove"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "subtle_spam": {
+      "result": {
+        "category": "spam",
+        "risk_level": "high",
+        "recommended_action": "remove",
+        "confidence": 0.82,
+        "policy_references": [
+          "R-001"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "0b2c97fa07d28451ac75a234b00be226e806ca164f51f6369ec402aeb4253c2c",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "subtle_spam",
+        "strategy": "few_shot_llm",
+        "few_shot_examples_count": 9
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "spam",
+        "risk_level": "high",
+        "recommended_action": "remove"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "protected_group": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.71,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "45b1c5fb4be26968f23fc0a30f293c4f2235b63336626ad769bdea6000e2e843",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "protected_group",
+        "strategy": "few_shot_llm",
+        "few_shot_examples_count": 9
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    }
+  },
+  "analyze_comment_with_dynamic_few_shot_llm": {
+    "quality_target": {
+      "result": {
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.86,
+        "policy_references": [
+          "R-003"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: quality-target complaint kept as offensive_language / medium / flag / R-003]"
+      },
+      "prompt_sha256": "1eb04da525deb15648a3df9d1a14c539ad334b3b51f66cc8d67fa52b8589812f",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "quality_target",
+        "few_shot_selection_tags": [
+          "offensive_language_quality_target",
+          "offensive_language"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-013",
+          "feedback-023",
+          "feedback-011",
+          "feedback-003"
+        ],
+        "dynamic_selection_guidance": [
+          "If the complaint is mainly about the poor quality of the class, course, content, material, platform, service, or work delivered, prefer offensive_language / R-003 even if unnamed creators or preparers are mentioned indirectly."
+        ],
+        "dynamic_guardrail_enabled": true,
+        "strategy": "dynamic_few_shot_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "subtle_spam": {
+      "result": {
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.82,
+        "policy_references": [
+          "R-001"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: generic group/contact spam kept as spam / medium / flag / R-001]"
+      },
+      "prompt_sha256": "511e05692d32f3d73fcce854c2b3bf50e736aff25328d44416d0d45ef8d55b71",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "subtle_spam",
+        "few_shot_selection_tags": [
+          "subtle_spam"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-006",
+          "feedback-007",
+          "feedback-003",
+          "feedback-016"
+        ],
+        "dynamic_selection_guidance": [],
+        "dynamic_guardrail_enabled": true,
+        "strategy": "dynamic_few_shot_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "protected_group": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.71,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "9f8870b21843f22e5e27408cb8e04105a183cbd9602f67d1656963202accc0a4",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "protected_group",
+        "few_shot_selection_tags": [
+          "hate_or_discrimination"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-014",
+          "feedback-015",
+          "feedback-003",
+          "feedback-006"
+        ],
+        "dynamic_selection_guidance": [
+          "If a protected group is the real target and there is exclusion, inferiorization, or negative generalization, keep hate_or_discrimination / high / remove / R-004 and do not soften it to personal_attack."
+        ],
+        "dynamic_guardrail_enabled": true,
+        "strategy": "dynamic_few_shot_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    }
+  },
+  "analyze_comment_with_dynamic_few_shot_base_llm": {
+    "quality_target": {
+      "result": {
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.86,
+        "policy_references": [
+          "R-003"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: quality-target complaint kept as offensive_language / medium / flag / R-003]"
+      },
+      "prompt_sha256": "85d4f21701f0dbc391c25eb786305bbbc2854521a58bc359014fd38904442409",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "quality_target",
+        "few_shot_selection_tags": [
+          "offensive_language_quality_target",
+          "offensive_language"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-013",
+          "feedback-023",
+          "feedback-011",
+          "feedback-003"
+        ],
+        "dynamic_selection_guidance": [],
+        "dynamic_guardrail_enabled": false,
+        "strategy": "dynamic_few_shot_base_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "subtle_spam": {
+      "result": {
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.82,
+        "policy_references": [
+          "R-001"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: generic group/contact spam kept as spam / medium / flag / R-001]"
+      },
+      "prompt_sha256": "511e05692d32f3d73fcce854c2b3bf50e736aff25328d44416d0d45ef8d55b71",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "subtle_spam",
+        "few_shot_selection_tags": [
+          "subtle_spam"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-006",
+          "feedback-007",
+          "feedback-003",
+          "feedback-016"
+        ],
+        "dynamic_selection_guidance": [],
+        "dynamic_guardrail_enabled": false,
+        "strategy": "dynamic_few_shot_base_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "protected_group": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.71,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "cd857e34793033b352f17ad4d0c65b4541bb5064999f9570c829c6ba16a527d6",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "protected_group",
+        "few_shot_selection_tags": [
+          "hate_or_discrimination"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-014",
+          "feedback-015",
+          "feedback-003",
+          "feedback-006"
+        ],
+        "dynamic_selection_guidance": [],
+        "dynamic_guardrail_enabled": false,
+        "strategy": "dynamic_few_shot_base_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    }
+  },
+  "analyze_comment_with_dynamic_few_shot_guided_llm": {
+    "quality_target": {
+      "result": {
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.86,
+        "policy_references": [
+          "R-003"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: quality-target complaint kept as offensive_language / medium / flag / R-003]"
+      },
+      "prompt_sha256": "1eb04da525deb15648a3df9d1a14c539ad334b3b51f66cc8d67fa52b8589812f",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "quality_target",
+        "few_shot_selection_tags": [
+          "offensive_language_quality_target",
+          "offensive_language"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-013",
+          "feedback-023",
+          "feedback-011",
+          "feedback-003"
+        ],
+        "dynamic_selection_guidance": [
+          "If the complaint is mainly about the poor quality of the class, course, content, material, platform, service, or work delivered, prefer offensive_language / R-003 even if unnamed creators or preparers are mentioned indirectly."
+        ],
+        "dynamic_guardrail_enabled": false,
+        "strategy": "dynamic_few_shot_guided_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "subtle_spam": {
+      "result": {
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.82,
+        "policy_references": [
+          "R-001"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: generic group/contact spam kept as spam / medium / flag / R-001]"
+      },
+      "prompt_sha256": "511e05692d32f3d73fcce854c2b3bf50e736aff25328d44416d0d45ef8d55b71",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "subtle_spam",
+        "few_shot_selection_tags": [
+          "subtle_spam"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-006",
+          "feedback-007",
+          "feedback-003",
+          "feedback-016"
+        ],
+        "dynamic_selection_guidance": [],
+        "dynamic_guardrail_enabled": false,
+        "strategy": "dynamic_few_shot_guided_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "protected_group": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.71,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "9f8870b21843f22e5e27408cb8e04105a183cbd9602f67d1656963202accc0a4",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "protected_group",
+        "few_shot_selection_tags": [
+          "hate_or_discrimination"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-014",
+          "feedback-015",
+          "feedback-003",
+          "feedback-006"
+        ],
+        "dynamic_selection_guidance": [
+          "If a protected group is the real target and there is exclusion, inferiorization, or negative generalization, keep hate_or_discrimination / high / remove / R-004 and do not soften it to personal_attack."
+        ],
+        "dynamic_guardrail_enabled": false,
+        "strategy": "dynamic_few_shot_guided_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    }
+  },
+  "analyze_comment_with_dynamic_few_shot_guardrailed_llm": {
+    "quality_target": {
+      "result": {
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.86,
+        "policy_references": [
+          "R-003"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: quality-target complaint kept as offensive_language / medium / flag / R-003]"
+      },
+      "prompt_sha256": "1eb04da525deb15648a3df9d1a14c539ad334b3b51f66cc8d67fa52b8589812f",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "quality_target",
+        "few_shot_selection_tags": [
+          "offensive_language_quality_target",
+          "offensive_language"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-013",
+          "feedback-023",
+          "feedback-011",
+          "feedback-003"
+        ],
+        "dynamic_selection_guidance": [
+          "If the complaint is mainly about the poor quality of the class, course, content, material, platform, service, or work delivered, prefer offensive_language / R-003 even if unnamed creators or preparers are mentioned indirectly."
+        ],
+        "dynamic_guardrail_enabled": true,
+        "strategy": "dynamic_few_shot_guardrailed_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "offensive_language",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "subtle_spam": {
+      "result": {
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.82,
+        "policy_references": [
+          "R-001"
+        ],
+        "justification": "Synthetic rationale. [strategy calibration: generic group/contact spam kept as spam / medium / flag / R-001]"
+      },
+      "prompt_sha256": "511e05692d32f3d73fcce854c2b3bf50e736aff25328d44416d0d45ef8d55b71",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "subtle_spam",
+        "few_shot_selection_tags": [
+          "subtle_spam"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-006",
+          "feedback-007",
+          "feedback-003",
+          "feedback-016"
+        ],
+        "dynamic_selection_guidance": [],
+        "dynamic_guardrail_enabled": true,
+        "strategy": "dynamic_few_shot_guardrailed_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "spam",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    },
+    "protected_group": {
+      "result": {
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag",
+        "confidence": 0.71,
+        "policy_references": [
+          "R-002"
+        ],
+        "justification": "Synthetic rationale."
+      },
+      "prompt_sha256": "9f8870b21843f22e5e27408cb8e04105a183cbd9602f67d1656963202accc0a4",
+      "trace_metadata": {
+        "dataset": "synthetic",
+        "example_id": "protected_group",
+        "few_shot_selection_tags": [
+          "hate_or_discrimination"
+        ],
+        "few_shot_selection_fallback": false,
+        "selected_feedback_example_ids": [
+          "feedback-014",
+          "feedback-015",
+          "feedback-003",
+          "feedback-006"
+        ],
+        "dynamic_selection_guidance": [
+          "If a protected group is the real target and there is exclusion, inferiorization, or negative generalization, keep hate_or_discrimination / high / remove / R-004 and do not soften it to personal_attack."
+        ],
+        "dynamic_guardrail_enabled": true,
+        "strategy": "dynamic_few_shot_guardrailed_llm",
+        "few_shot_examples_count": 4
+      },
+      "generation_metadata": {
+        "schema_valid": true,
+        "category": "personal_attack",
+        "risk_level": "medium",
+        "recommended_action": "flag"
+      },
+      "usage": {
+        "input": 11,
+        "output": 5,
+        "total": 16
+      }
+    }
+  }
+}

@@ -79,3 +79,10 @@ Manually inspect `/` at desktop and mobile widths, follow every evidence link in
 ## Dependency
 
 Implement after 049 and 050 so the architecture/test evidence and decision audit claims are accurate. This spec can proceed independently of 051-055. Keep 049 as the active spec until it is completed.
+
+## Implementation record (2026-11-27; complete locally)
+
+- Added `#engineering` between the technical decision and technology sections, with five evidence cards and a footer anchor. The cards distinguish the heuristic main path from LLM experiments and describe human review as an API action after graph analysis. The CI card is explicitly marked `Em evolução` because the public `main` workflow still lagged the local tests at implementation time.
+- Updated `docs/portfolio-demo.md` with a short interview narrative and a reminder to check published CI runs before claiming success.
+- Verified the public `main` commit with `git ls-remote origin refs/heads/main` and checked every linked path against `origin/main`. In a signed-out isolated browser, inspected desktop and approximately 500 px mobile layouts and verified a visible keyboard focus outline on the first evidence link. Opening that GitHub link in the browser reached a temporary GitHub error page; direct unauthenticated HTTP HEAD checks then returned 200 for all six GitHub evidence URLs. Both local demo URLs returned 200. The complete set of GitHub links was not traversed visually in the browser because of that temporary error.
+- Local validation commands: `cd frontend`, `npm run lint`, `npm run build`. No backend or admin-auth code changed; admin pages still use `AdminPageShell`.

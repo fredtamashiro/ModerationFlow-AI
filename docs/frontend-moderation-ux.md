@@ -87,6 +87,12 @@ The comparison can be:
 - pending;
 - not applicable.
 
+The comparison resolves `ModerationDecision.run_id` against the loaded run history. A newer analysis cannot replace the recommendation reviewed by an older decision. Decisions with no `run_id` are labeled as human-only or legacy records; a missing linked run is shown as unavailable, without inventing an AI result. The latest run is offered for a new decision only after it reaches a reviewable status.
+
+The page loads comment, runs, decisions, and the latest run's steps as one snapshot. Analysis and decision submission distinguish a failed write from a successful write followed by a failed refresh. When refresh fails after a write, the interface asks for a reload and prevents another decision from using stale run data.
+
+The risk-help dialog has an accessible title, moves focus to its close button, supports Escape and Tab, and returns focus to the trigger. Loading, errors, and success messages use status or alert announcements. The review flow uses Node's built-in test runner with synthetic API responses, so no frontend test dependency or real admin credentials are needed in CI.
+
 ## Audit
 
 Audit is secondary and organized with collapsible sections:

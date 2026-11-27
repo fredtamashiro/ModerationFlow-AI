@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import { AdminLogin } from "@/components/admin-login";
+import { EngineeringEvidence } from "@/components/landing/engineering-evidence";
 import { AppFooter } from "@/components/layout/app-footer";
 import { AppHeader } from "@/components/layout/app-header";
 import { PageContainer } from "@/components/layout/page-container";
@@ -311,6 +312,17 @@ export default function Home() {
           </PageContainer>
         </section>
 
+        <section id="engineering" className="scroll-mt-24 py-14">
+          <PageContainer className="grid gap-8">
+            <SectionTitle
+              eyebrow="Engenharia de software"
+              title="Decisões, testes e limites que você pode inspecionar"
+              description="Cada prática aponta para código, documentação ou uma demonstração pública. O fluxo principal e os experimentos têm responsabilidades diferentes."
+            />
+            <EngineeringEvidence />
+          </PageContainer>
+        </section>
+
         <section id="technology" className="py-14">
           <PageContainer className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
             <SectionTitle
@@ -351,6 +363,7 @@ export default function Home() {
         links={[
           { label: "Demonstração", href: "/demo/moderation" },
           { label: "Avaliações", href: "/demo/evaluations" },
+          { label: "Engenharia de software", href: "/#engineering" },
           { label: "Outros projetos de IA", href: "/outros-projetos" },
         ]}
       />

@@ -66,3 +66,10 @@ With migrated PostgreSQL available, run `python scripts/evaluate_moderation.py -
 ## Dependency
 
 Start after 049 and 053. Keep this extraction separate from new evaluation experiments.
+
+## Implementation record (2026-11-27)
+
+- Replaced the 1,600-line `runner.py` with focused modules for models, dataset parsing, prediction dispatch, execution, metrics, comparison, and report formatting. The CLI imports those modules directly, so no compatibility shim is needed for repository callers.
+- Frozen a synthetic pre-extraction fixture containing metrics, confusion counts, selection analysis, four comparisons, and six formatted reports. All fields and text matched after extraction. The migrated-PostgreSQL blind heuristic report also matched for all stable lines after removing only average latency; 32 examples completed with no failures.
+- Validation now rejects empty datasets, blank IDs, malformed policy lists, duplicate IDs, and duplicate comments within a file. Existing feedback validation rejects literal reuse of evaluation comments. Two pre-existing cross-dataset blind overlaps remain documented in `docs/evaluation.md`; changing those datasets would require a separate baseline decision.
+- CI has an explicit credential-free deterministic evaluation test step. Locally, `compileall` and all 45 backend tests passed with isolated PostgreSQL. No live LLM evaluation or remote CI result is claimed.

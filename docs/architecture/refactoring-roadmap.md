@@ -25,7 +25,7 @@ The architecture baseline and CI tests were repaired in spec 049. Spec 050 linke
 
 Implement one spec at a time. Specs 053-054 are structural; a behavioral change discovered during extraction needs its own review and evidence. Spec 055 can run after 050 and 052, independently of the LLM/evaluation extraction. Spec 056 can run after 049 and 050, when its public claims have matching evidence.
 
-Specs 049-052 are implemented and validated locally. Spec 053 is next. The PostgreSQL integration job, now covering the 052 transaction cases too, has not yet been observed on GitHub Actions.
+Specs 049-056 are implemented and validated locally. No further spec is defined in this sequence. Spec 053 preserved all 18 deterministic LLM fixtures. Spec 054 preserved synthetic reports, comparison fields, and the 32-example blind heuristic report after excluding latency; 45 backend tests passed with migrated isolated PostgreSQL. Spec 055 passed eight focused frontend behavior tests, lint, build, and an isolated synthetic browser smoke of historical run comparison, analysis refresh, keyboard help, and decision submission. Spec 056 added a public engineering section with desktop/mobile and keyboard checks; all evidence paths existed on the published `main` branch and returned unauthenticated HTTP 200. Its CI card remains marked `Em evolução` until the newer local checks are published and observed in GitHub Actions. The existing literal overlaps in blind are documented in `docs/evaluation.md`. The PostgreSQL integration job has not yet been observed on GitHub Actions.
 
 ## Evolution after the refactor
 

@@ -78,9 +78,9 @@ export type ModerationDecision = {
   comment_id: string;
   run_id: string | null;
   ai_recommendation: string | null;
-  human_decision: string;
+  human_decision: HumanDecision;
   human_category: string | null;
-  human_risk_level: string | null;
+  human_risk_level: HumanRiskLevel | null;
   moderator_note: string | null;
   final_content: string | null;
   was_ai_correct: boolean | null;

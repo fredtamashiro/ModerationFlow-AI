@@ -1,0 +1,391 @@
+{
+  "summary": {
+    "total_examples": 3,
+    "successful_runs": 2,
+    "failed_runs": 1,
+    "accuracy_action": 50.0,
+    "accuracy_risk_level": 50.0,
+    "accuracy_category": 50.0,
+    "policy_match_rate": 50.0,
+    "average_latency_ms": 9,
+    "divergences": [
+      {
+        "example": {
+          "id": "synthetic-2",
+          "comment": "Other synthetic comment",
+          "expected_category": "positive_feedback",
+          "expected_risk_level": "low",
+          "expected_action": "approve",
+          "expected_policy_rules": [
+            "R-008"
+          ],
+          "notes": null
+        },
+        "success": true,
+        "latency_ms": 11,
+        "predicted_action": "flag",
+        "predicted_risk_level": "medium",
+        "predicted_category": "ambiguous",
+        "predicted_policy_rules": [
+          "R-006"
+        ],
+        "selection_tags": [
+          "subtle_spam"
+        ],
+        "selected_feedback_example_ids": [
+          "feedback-2"
+        ],
+        "selection_fallback_used": true,
+        "few_shot_examples_count": 1,
+        "error_message": null
+      }
+    ],
+    "failures": [
+      {
+        "example": {
+          "id": "synthetic-3",
+          "comment": "Failure synthetic comment",
+          "expected_category": "spam",
+          "expected_risk_level": "high",
+          "expected_action": "remove",
+          "expected_policy_rules": [
+            "R-001"
+          ],
+          "notes": null
+        },
+        "success": false,
+        "latency_ms": 13,
+        "predicted_action": null,
+        "predicted_risk_level": null,
+        "predicted_category": null,
+        "predicted_policy_rules": [],
+        "selection_tags": null,
+        "selected_feedback_example_ids": null,
+        "selection_fallback_used": null,
+        "few_shot_examples_count": null,
+        "error_message": "synthetic provider failure"
+      }
+    ],
+    "error_analysis": {
+      "category_confusions": [
+        {
+          "expected_category": "positive_feedback",
+          "predicted_category": "ambiguous",
+          "count": 1
+        }
+      ],
+      "action_confusions": [
+        {
+          "expected_action": "approve",
+          "predicted_action": "flag",
+          "count": 1
+        }
+      ],
+      "risk_confusions": [
+        {
+          "expected_risk": "low",
+          "predicted_risk": "medium",
+          "count": 1
+        }
+      ],
+      "policy_confusions": [
+        {
+          "expected_policy_rules": [
+            "R-008"
+          ],
+          "predicted_policy_rules": [
+            "R-006"
+          ],
+          "count": 1
+        }
+      ],
+      "top_summary": {
+        "top_category_mismatches": [
+          {
+            "expected_category": "positive_feedback",
+            "predicted_category": "ambiguous",
+            "count": 1
+          }
+        ],
+        "top_action_mismatches": [
+          {
+            "expected_action": "approve",
+            "predicted_action": "flag",
+            "count": 1
+          }
+        ],
+        "top_risk_mismatches": [
+          {
+            "expected_risk": "low",
+            "predicted_risk": "medium",
+            "count": 1
+          }
+        ],
+        "top_policy_mismatches": [
+          {
+            "expected_policy_rules": [
+              "R-008"
+            ],
+            "predicted_policy_rules": [
+              "R-006"
+            ],
+            "count": 1
+          }
+        ]
+      }
+    },
+    "dynamic_selection_analysis": {
+      "tag_frequency": [
+        {
+          "tag": "explicit_spam",
+          "count": 1
+        },
+        {
+          "tag": "subtle_spam",
+          "count": 1
+        },
+        {
+          "tag": "fallback",
+          "count": 1
+        }
+      ],
+      "selected_feedback_examples": [
+        {
+          "example_id": "feedback-1",
+          "count": 1
+        },
+        {
+          "example_id": "feedback-2",
+          "count": 1
+        }
+      ],
+      "fallback_usage": {
+        "used": 1,
+        "not_used": 1
+      },
+      "metrics_by_tag": [
+        {
+          "tag": "explicit_spam",
+          "total_examples": 1,
+          "accuracy_action": 100.0,
+          "accuracy_risk_level": 100.0,
+          "accuracy_category": 100.0,
+          "policy_match_rate": 100.0
+        },
+        {
+          "tag": "subtle_spam",
+          "total_examples": 1,
+          "accuracy_action": 0.0,
+          "accuracy_risk_level": 0.0,
+          "accuracy_category": 0.0,
+          "policy_match_rate": 0.0
+        }
+      ],
+      "divergences_by_tag": [
+        {
+          "tag": "subtle_spam",
+          "items": [
+            {
+              "label": "action approve -> flag",
+              "count": 1
+            },
+            {
+              "label": "risk low -> medium",
+              "count": 1
+            },
+            {
+              "label": "category positive_feedback -> ambiguous",
+              "count": 1
+            },
+            {
+              "label": "policy ['R-008'] -> ['R-006']",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "most_used_tag": "explicit_spam",
+        "most_used_feedback_example": "feedback-1",
+        "fallback_rate": 50.0,
+        "lowest_action_accuracy_tag": "subtle_spam",
+        "lowest_category_accuracy_tag": "subtle_spam"
+      }
+    }
+  },
+  "multi": {
+    "keys": [
+      "aggregate",
+      "dynamic_selection_analysis_last_run",
+      "error_analysis_last_run",
+      "error_analysis_last_run_index",
+      "runs"
+    ],
+    "aggregate": {
+      "accuracy_action": {
+        "mean": 50.0,
+        "stddev": 0.0,
+        "min": 50.0,
+        "max": 50.0
+      },
+      "accuracy_risk_level": {
+        "mean": 50.0,
+        "stddev": 0.0,
+        "min": 50.0,
+        "max": 50.0
+      },
+      "accuracy_category": {
+        "mean": 50.0,
+        "stddev": 0.0,
+        "min": 50.0,
+        "max": 50.0
+      },
+      "policy_match_rate": {
+        "mean": 50.0,
+        "stddev": 0.0,
+        "min": 50.0,
+        "max": 50.0
+      },
+      "average_latency_ms": {
+        "mean": 9.0,
+        "stddev": 0.0,
+        "min": 9.0,
+        "max": 9.0
+      },
+      "failed_runs": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      }
+    },
+    "error_analysis_last_run_index": 2
+  },
+  "comparisons": {
+    "compare": {
+      "keys": [
+        "comparison",
+        "heuristic",
+        "llm"
+      ],
+      "deltas": {
+        "action_accuracy_delta": 25.0,
+        "risk_level_accuracy_delta": 10.0,
+        "category_accuracy_delta": 20.0,
+        "policy_match_rate_delta": 15.0
+      }
+    },
+    "compare-few-shot": {
+      "keys": [
+        "comparison",
+        "few_shot",
+        "heuristic",
+        "llm"
+      ],
+      "deltas": {
+        "llm_vs_heuristic": {
+          "action_accuracy_delta": 25.0,
+          "risk_level_accuracy_delta": 10.0,
+          "category_accuracy_delta": 20.0,
+          "policy_match_rate_delta": 15.0
+        },
+        "few_shot_vs_heuristic": {
+          "action_accuracy_delta": 30.0,
+          "risk_level_accuracy_delta": 20.0,
+          "category_accuracy_delta": 25.0,
+          "policy_match_rate_delta": 25.0
+        },
+        "few_shot_vs_llm": {
+          "action_accuracy_delta": 5.0,
+          "risk_level_accuracy_delta": 10.0,
+          "category_accuracy_delta": 5.0,
+          "policy_match_rate_delta": 10.0
+        }
+      }
+    },
+    "compare-all": {
+      "keys": [
+        "comparison",
+        "dynamic_few_shot",
+        "few_shot",
+        "heuristic",
+        "llm"
+      ],
+      "deltas": {
+        "llm_vs_heuristic": {
+          "action_accuracy_delta": 25.0,
+          "risk_level_accuracy_delta": 10.0,
+          "category_accuracy_delta": 20.0,
+          "policy_match_rate_delta": 15.0
+        },
+        "few_shot_vs_heuristic": {
+          "action_accuracy_delta": 30.0,
+          "risk_level_accuracy_delta": 20.0,
+          "category_accuracy_delta": 25.0,
+          "policy_match_rate_delta": 25.0
+        },
+        "dynamic_few_shot_vs_heuristic": {
+          "action_accuracy_delta": 35.0,
+          "risk_level_accuracy_delta": 30.0,
+          "category_accuracy_delta": 30.0,
+          "policy_match_rate_delta": 35.0
+        },
+        "dynamic_few_shot_vs_llm": {
+          "action_accuracy_delta": 10.0,
+          "risk_level_accuracy_delta": 20.0,
+          "category_accuracy_delta": 10.0,
+          "policy_match_rate_delta": 20.0
+        },
+        "dynamic_few_shot_vs_few_shot": {
+          "action_accuracy_delta": 5.0,
+          "risk_level_accuracy_delta": 10.0,
+          "category_accuracy_delta": 5.0,
+          "policy_match_rate_delta": 10.0
+        }
+      }
+    },
+    "compare-ablation": {
+      "keys": [
+        "comparison",
+        "dynamic_few_shot_base",
+        "dynamic_few_shot_guardrailed",
+        "dynamic_few_shot_guided",
+        "llm"
+      ],
+      "deltas": {
+        "base_vs_llm": {
+          "action_accuracy_delta": -10.0,
+          "risk_level_accuracy_delta": -5.0,
+          "category_accuracy_delta": -10.0,
+          "policy_match_rate_delta": -5.0
+        },
+        "guided_vs_base": {
+          "action_accuracy_delta": 5.0,
+          "risk_level_accuracy_delta": 10.0,
+          "category_accuracy_delta": 10.0,
+          "policy_match_rate_delta": 10.0
+        },
+        "guardrailed_vs_guided": {
+          "action_accuracy_delta": 20.0,
+          "risk_level_accuracy_delta": 20.0,
+          "category_accuracy_delta": 15.0,
+          "policy_match_rate_delta": 20.0
+        },
+        "guardrailed_vs_llm": {
+          "action_accuracy_delta": 15.0,
+          "risk_level_accuracy_delta": 25.0,
+          "category_accuracy_delta": 15.0,
+          "policy_match_rate_delta": 25.0
+        }
+      }
+    }
+  },
+  "report_sha256": {
+    "single": "cc62ca39577a65fc1c719814234e1e11172ca68c707edab237fc0902a25a0b76",
+    "multi": "e3469d327aa72f3b324d4016544a5a72f79396c5389bd6c3b57eaeee2f0ad608",
+    "compare": "316ef2c1b21c58318e7d20614908d249d84d9565e3c7da3d86dfaa1e9c31c4fa",
+    "compare-few-shot": "b36ea2731bc929ae9d0da5abc8664fe6076529659d9005a5562c410f63451b2f",
+    "compare-all": "a490c6797267003567ea9762e88b4883542b25f001973aede5e52552050e3f8e",
+    "compare-ablation": "5bca98cb6fe318c0f83ededca1fa29d7140b1871d17407f9ed837ad4b276d757"
+  }
+}

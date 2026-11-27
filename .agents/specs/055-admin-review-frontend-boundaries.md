@@ -66,3 +66,12 @@ Run the chosen frontend interaction tests and a manual admin review smoke test w
 ## Dependency
 
 Start after 050 and 052 so the run/decision API contract is stable. It can proceed independently of 053-054.
+
+## Implementation record (2026-11-27; complete)
+
+- Extracted stable comment, recommendation, decision, and audit sections into `review-sections.tsx`. `review-data.ts` loads an atomic review snapshot and separates a failed mutation from a successful mutation whose refresh failed. The route remains under `AdminPageShell`; authenticated calls remain in `moderationApi.ts`.
+- `review-comparison.ts` resolves each decision's `run_id` against its linked run, including history rows. Human-only/legacy decisions and unavailable linked runs do not receive a fabricated AI result. A successful analysis followed by refresh failure blocks new review submission until reload.
+- Added eight synthetic behavior tests using Node's built-in TypeScript stripping; no new dependency. `npm test`, `npm run lint`, and `npm run build` passed locally. CI now runs `npm test`.
+- Local validation commands: `cd frontend`, `npm test`, `npm run lint`, `npm run build`.
+- Manual smoke used a temporary synthetic API (`node .review-smoke.cjs` on port 8111) and `npm run dev -- -p 3003` with `NEXT_PUBLIC_API_URL=http://localhost:8111` and `INTERNAL_API_URL=http://127.0.0.1:8111`. In an isolated Chrome profile, the review page displayed an older decision against its linked `run-old` after a newer run existed. After `Executar análise`, the new recommendation appeared while the older comparison remained tied to `run-old`. The risk help dialog opened, retained keyboard focus through Tab, and closed with Escape. A synthetic human decision of `Remover` against the new `Sinalizar` recommendation saved successfully, displayed `Divergência`, and linked the decision to `run-3`.
+- The smoke checked the UI with mocked auth and API responses; it does not establish behavior against a live backend. The isolated browser profile, temporary API file, and servers were removed. Remote CI has not been observed.

@@ -25,6 +25,14 @@ O Langfuse nao recebe texto suficiente para diagnosticar a semantica de um caso 
 
 ## LangSmith experiment
 
+### Versao e etapas da resposta LLM
+
+`moderation/llm/prompt.py` define `PROMPT_VERSION = "risk_analyzer.v1"`. O identificador aparece no span operacional do Langfuse; o texto do prompt nao aparece nele. Qualquer ajuste no prompt requer nova versao e avaliacao propria. A spec 053 preservou o texto, o modelo configurado e a ordem das regras.
+
+A resposta bruta do provedor inclui conteudo, metadados e contagem de tokens. O parser estruturado produz `parsed`; um erro de parsing ou `parsed` ausente interrompe a estrategia. `normalization.py` padroniza campos e referencias, chama `calibration.py` para ajustar politicas e casos especificos da estrategia e valida o resultado final com `LLMRiskAnalyzerResponse`. Somente essa saida validada e retornada ao runner. Erros de schema ou do provedor propagam para o tratamento de falhas da avaliacao; eles nao viram uma aprovacao.
+
+O Langfuse recebe apenas estrategia, versao, modelo, tokens, status e classificacoes finais permitidas. O LangSmith experimental recebe prompt, comentario, diretrizes, resposta bruta, saida validada e erro quando habilitado. Sao instrumentacoes independentes: a politica de privacidade do Langfuse nao cobre o LangSmith. As duas tentam preservar o resultado da inferencia quando o SDK de tracing falha.
+
 ### Objetivo
 
 Adicionar observabilidade opcional para o experimento `llm_risk_analyzer`, sem alterar o baseline heuristico nem o fluxo principal de producao.

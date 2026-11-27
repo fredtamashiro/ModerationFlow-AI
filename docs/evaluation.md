@@ -6,6 +6,21 @@ The current moderation strategy and the rationale for keeping LLM approaches exp
 
 `docs/architecture/adr-001-moderation-strategy-decision.md`
 
+## Papel dos datasets e limites de separacao
+
+| Selecao da CLI | Arquivo | Papel nesta base |
+| --- | --- | --- |
+| `main` | `moderation_eval.json` | Conjunto de desenvolvimento e tuning do baseline. |
+| `holdout` | `moderation_holdout_eval.json` | Validacao historica apos o tuning principal; resultados ja foram examinados durante iteracoes posteriores. |
+| `blind` | `moderation_blind_eval.json` | Avaliacao menos alinhada ao conjunto principal; resultados tambem foram usados para diagnostico e calibracao posteriores. |
+| `safety` | `moderation_safety_regression_eval.json` | Regressao de seguranca e calibracao de categorias/politicas LLM. |
+| `adversarial` | `moderation_post_tuning_adversarial_eval.json` | Validacao adversarial criada apos o tuning; nao e fonte de novos exemplos few-shot. |
+| fora da CLI | `moderation_feedback_examples.json` | Exemplos sinteticos de feedback para selecao few-shot; nao sao exemplos rotulados de avaliacao. |
+
+`--dataset-path` seleciona explicitamente um JSON de avaliacao; ele nao insere exemplos de feedback. O loader rejeita IDs ou comentarios repetidos no mesmo arquivo e rotulos invalidos. A validacao dos exemplos de feedback rejeita reutilizacao literal de comentarios de `main`, `holdout`, `blind` e `safety`. A extracao da spec 054 nao muda rotulos nem transfere exemplos entre arquivos.
+
+Auditoria de separacao nesta spec encontrou duas repeticoes literais ja existentes: `blind-032` coincide com `eval-072` e `blind-025` com `safety-021`. Portanto `blind` nao deve ser descrito como totalmente independente de `main` e `safety`. Corrigir essa composicao exigiria uma decisao separada sobre os dados e uma nova linha de base; esta refatoracao preserva os relatorios publicados.
+
 ## Baseline inicial
 
 - total_examples: 35
